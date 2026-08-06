@@ -1,0 +1,6 @@
+{
+  "name": "Mojo Quantitative Benchmarking Framework",
+  "description": "An interactive quantitative benchmarking suite and LLVM-optimized AOT profiling environment in Mojo for evaluating SICP and CLRS algorithms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
