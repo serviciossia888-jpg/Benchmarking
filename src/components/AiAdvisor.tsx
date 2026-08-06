@@ -29,6 +29,10 @@ export const AiAdvisor: React.FC<AiAdvisorProps> = ({ latestResult }) => {
         })
       });
 
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
       const data = await res.json();
       setAdviceResponse(data.advice || "No se pudo obtener el análisis.");
     } catch (err) {

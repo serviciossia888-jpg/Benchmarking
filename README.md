@@ -4,6 +4,20 @@ Un arnés de evaluación cuantitativa, simulador interactivo y entorno de perfil
 
 ---
 
+## 🌐 Despliegue en GitHub Pages (Paso a Paso)
+
+Este repositorio incluye la configuración con `base: './'` en `vite.config.ts` y un workflow de GitHub Actions en `.github/workflows/deploy.yml` que automatiza el despliegue estático en GitHub Pages:
+
+### Cómo Activar GitHub Pages en tu Repositorio:
+1. Ve a tu repositorio en GitHub: `https://github.com/serviciossia888-jpg/Benchmarking`
+2. Haz clic en **Settings** (Configuración) > **Pages** en el menú lateral izquierdo.
+3. En la sección **Build and deployment** (Origen de compilación):
+   - **Source**: Selecciona **GitHub Actions** (en lugar de "Deploy from a branch").
+4. Guarda los cambios.
+5. Al hacer `git push origin main`, el flujo de trabajo de GitHub Actions compilará automáticamente el proyecto y lo publicará en `https://serviciossia888-jpg.github.io/Benchmarking/`.
+
+---
+
 ## 🔒 Protección y Seguridad de la Clave de API (Google Gemini API Key)
 
 Esta aplicación implementa la **arquitectura recomendada full-stack (Servidor + Cliente)** para garantizar la seguridad total de la clave de API:
