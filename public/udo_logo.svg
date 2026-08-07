@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <path id="topArc" d="M 32 150 A 118 118 0 0 1 268 150" fill="none"/>
+    <path id="bottomArc" d="M 262 150 A 112 112 0 0 1 38 150" fill="none"/>
+  </defs>
+
+  <!-- Outer Yellow Ring -->
+  <circle cx="150" cy="150" r="148" fill="#FFEA00" />
+  <!-- Main Orange Band -->
+  <circle cx="150" cy="150" r="143" fill="#FF5100" />
+  <!-- Inner Yellow Border -->
+  <circle cx="150" cy="150" r="102" fill="#FFEA00" />
+  <!-- Sky Blue Center Circle -->
+  <circle cx="150" cy="150" r="98" fill="#5294FF" />
+
+  <!-- Top Text: UNIVERSIDAD DE ORIENTE -->
+  <text fill="#FFEA00" font-family="'Times New Roman', serif" font-weight="bold" font-size="21" letter-spacing="1.2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">UNIVERSIDAD DE ORIENTE</textPath>
+  </text>
+
+  <!-- Bottom Text: VENEZUELA -->
+  <text fill="#FFEA00" font-family="'Times New Roman', serif" font-weight="bold" font-size="21" letter-spacing="2.8">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">VENEZUELA</textPath>
+  </text>
+
+  <!-- Side Dots -->
+  <circle cx="48" cy="150" r="4.5" fill="#FFEA00" />
+  <circle cx="252" cy="150" r="4.5" fill="#FFEA00" />
+
+  <!-- Atomic Orbits -->
+  <g stroke="#FFEA00" stroke-width="2.5" fill="none">
+    <ellipse cx="150" cy="150" rx="82" ry="24" transform="rotate(-30 150 150)" />
+    <ellipse cx="150" cy="150" rx="82" ry="24" transform="rotate(30 150 150)" />
+    <ellipse cx="150" cy="150" rx="82" ry="24" transform="rotate(90 150 150)" />
+  </g>
+
+  <!-- Electrons -->
+  <circle cx="82" cy="111" r="4.5" fill="#FFEA00" />
+  <circle cx="218" cy="189" r="4.5" fill="#FFEA00" />
+  <circle cx="82" cy="189" r="4.5" fill="#FFEA00" />
+  <circle cx="218" cy="111" r="4.5" fill="#FFEA00" />
+
+  <!-- 8-Point Compass Star -->
+  <g id="compassStar">
+    <!-- North -->
+    <polygon points="150,150 150,55 137,150" fill="#000000" />
+    <polygon points="150,150 150,55 163,150" fill="#FFFFFF" />
+    <!-- South -->
+    <polygon points="150,150 150,245 163,150" fill="#000000" />
+    <polygon points="150,150 150,245 137,150" fill="#FFFFFF" />
+    <!-- East -->
+    <polygon points="150,150 245,150 150,137" fill="#000000" />
+    <polygon points="150,150 245,150 150,163" fill="#FFFFFF" />
+    <!-- West -->
+    <polygon points="150,150 55,150 150,163" fill="#000000" />
+    <polygon points="150,150 55,150 150,137" fill="#FFFFFF" />
+
+    <!-- NE -->
+    <polygon points="150,150 205,95 150,140" fill="#000000" />
+    <polygon points="150,150 205,95 160,150" fill="#FFFFFF" />
+    <!-- NW -->
+    <polygon points="150,150 95,95 140,150" fill="#000000" />
+    <polygon points="150,150 95,95 150,140" fill="#FFFFFF" />
+    <!-- SE -->
+    <polygon points="150,150 205,205 160,150" fill="#000000" />
+    <polygon points="150,150 205,205 150,160" fill="#FFFFFF" />
+    <!-- SW -->
+    <polygon points="150,150 95,205 150,160" fill="#000000" />
+    <polygon points="150,150 95,205 140,150" fill="#FFFFFF" />
+  </g>
+</svg>

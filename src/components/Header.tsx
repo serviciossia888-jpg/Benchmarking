@@ -22,6 +22,13 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center justify-between h-16">
           {/* Logo and Title */}
           <div className="flex items-center space-x-3">
+            <img 
+              src="/udo_logo.svg" 
+              alt="Universidad de Oriente" 
+              className="h-11 w-11 object-contain drop-shadow-sm transition-transform duration-200" 
+              style={{ transform: 'scale(0.95)' }}
+              referrerPolicy="no-referrer"
+            />
             <div className="bg-black text-white px-2.5 py-1 text-[11px] font-bold tracking-tighter rounded-sm font-mono">
               QBF
             </div>
