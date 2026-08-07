@@ -20,12 +20,30 @@ Este repositorio incluye la configuración con `base: './'` en `vite.config.ts` 
 
 ## 🔒 Protección y Seguridad de la Clave de API (Google Gemini API Key)
 
-Esta aplicación implementa la **arquitectura recomendada full-stack (Servidor + Cliente)** para garantizar la seguridad total de la clave de API:
+Para proteger tu **Google Gemini API Key** al publicar en **GitHub Pages** (`https://serviciossia888-jpg.github.io/`) o en servidores de nube, se disponen dos estrategias de seguridad avanzadas:
 
-1. **Proxy Server-Side (`/api/ai/advisor`)**: Las llamadas a la API de Google Gemini (`@google/genai`) se realizan **exclusivamente desde el servidor Node/Express (`server.ts`)**.
-2. **Sin Exposición en el Navegador**: La clave `GEMINI_API_KEY` se lee únicamente a través de `process.env.GEMINI_API_KEY` en el backend. **Nunca se expone ni se compila en el bundle JavaScript del cliente (React/Vite)**.
-3. **Resguardo de Variables de Entorno**: El archivo `.env` está catalogado en `.gitignore` para evitar su publicación accidental en git/GitHub.
-4. **Fallback Seguro**: Si no se proporciona una clave `GEMINI_API_KEY`, el servidor responde con recomendaciones predeterminadas basadas en reglas de optimización de Mojo sin fallar ni exponer errores del sistema.
+### 🛡️ Método 1: Restricción por Referrer HTTP (Recomendado para GitHub Pages)
+Cuando la aplicación se ejecuta como un sitio estático en GitHub Pages, puedes restringir la clave directamente en la consola de Google para que **solo acepte peticiones provenientes de tu dominio público**:
+
+1. Ve a la [Google Cloud Console - Credenciales](https://console.cloud.google.com/apis/credentials) o a [Google AI Studio](https://aistudio.google.com/).
+2. Haz clic en tu **API Key** para editar sus propiedades.
+3. En la sección **Restricciones de aplicación** (*Application restrictions*), selecciona **Sitios web (HTTP Referrers)**.
+4. En la lista de referentes de sitios web, haz clic en **Añadir elemento** e ingresa:
+   ```text
+   https://serviciossia888-jpg.github.io/*
+   ```
+5. En la sección **Restricciones de API** (*API restrictions*), selecciona **Restringir clave** y marca exclusivamente **Generative Language API** (Google Gemini).
+6. Guarda los cambios. 
+
+> 🔐 **Resultado**: Aunque un tercero obtenga la clave desde el cliente, la API de Google rechazará automáticamente cualquier petición que no provenga exactamente de `https://serviciossia888-jpg.github.io/`.
+
+---
+
+### 🛡️ Método 2: Servidor Proxy / Serverless Intermediario (Ocultación 100% Server-Side)
+Si prefieres que la clave nunca toque el navegador cliente:
+
+1. **Servidor Express Incluido (`server.ts`)**: La aplicación integra una ruta proxy `/api/ai/advisor`. Cuando ejecutas la app en un servidor de Node.js (Cloud Run, Render, Railway, Vercel), la clave se lee a través de `process.env.GEMINI_API_KEY` exclusivamente en el backend.
+2. **Configuración en la Interfaz**: En la pestaña **Asistente IA**, puedes desplegar el panel **'Seguridad / API Key'** e ingresar una URL de proxy personalizada (por ejemplo, una Cloud Function o Vercel Serverless Function) o tu API Key restringida por HTTP Referrer.
 
 ---
 
