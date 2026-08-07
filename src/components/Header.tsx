@@ -1,6 +1,6 @@
 import React from 'react';
 import { Cpu, Play, BarChart2, BookOpen, Code2, Sparkles, Download, Activity, HelpCircle } from 'lucide-react';
-import udoLogo from '../assets/images/udo_logo.jpg';
+import { UDO_LOGO_BASE64 } from './udoLogoData';
 
 export type TabType = 'runner' | 'comparator' | 'theory' | 'mojo_code' | 'ai_advisor' | 'manual';
 
@@ -24,9 +24,9 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Logo and Title */}
           <div className="flex items-center space-x-3">
             <img 
-              src={udoLogo} 
+              src={UDO_LOGO_BASE64} 
               alt="Universidad de Oriente" 
-              className="h-11 w-11 object-contain drop-shadow-sm rounded-full transition-transform duration-200 shrink-0" 
+              className="h-11 w-11 object-contain drop-shadow-sm transition-transform duration-200 shrink-0" 
               style={{ transform: 'scale(0.95)' }}
               referrerPolicy="no-referrer"
             />
