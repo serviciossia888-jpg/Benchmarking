@@ -1,6 +1,6 @@
 import React from 'react';
 import { Cpu, Play, BarChart2, BookOpen, Code2, Sparkles, Download, Activity, HelpCircle } from 'lucide-react';
-import { UDO_LOGO_BASE64 } from './udoLogoData';
+import { UdoLogo } from './UdoLogo';
 
 export type TabType = 'runner' | 'comparator' | 'theory' | 'mojo_code' | 'ai_advisor' | 'manual';
 
@@ -23,12 +23,9 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center justify-between h-16">
           {/* Logo and Title */}
           <div className="flex items-center space-x-3">
-            <img 
-              src={UDO_LOGO_BASE64} 
-              alt="Universidad de Oriente" 
-              className="h-11 w-11 object-contain drop-shadow-sm transition-transform duration-200 shrink-0" 
+            <UdoLogo 
+              className="h-11 w-11 shrink-0 drop-shadow-sm transition-transform duration-200" 
               style={{ transform: 'scale(0.95)' }}
-              referrerPolicy="no-referrer"
             />
             <div className="bg-black text-white px-2.5 py-1 text-[11px] font-bold tracking-tighter rounded-sm font-mono">
               QBF
