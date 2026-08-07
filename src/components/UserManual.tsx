@@ -130,41 +130,58 @@ El Framework QBF es una herramienta de grado científico para la medición cuant
 
 ---
 
-### 2.6 Pruebas CLRS 2.3-1 & 2.3-2: Merge Sort Sin Centinelas (N = 4096 elementos)
-**Objetivo:** Analizar la estrategia Divide y Vencerás y medir el ahorro de comparaciones al eliminar valores infinitos centinela.
+### 2.6 Prueba CLRS 2.3-1: Merge Sort Tradicional con Centinelas (N = 4096)
+**Objetivo:** Evaluar la estrategia Divide y Vencerás utilizando el método de mezcla estándar con valores centinela infinitos ($\infty$).
 
-#### Paso 1: Configuración
-- Selecciona 'Problema 2.3-2: Merge Sort Sin Centinelas'.
-- Configura N = 4096 elementos.
+#### Paso 1: Configurar en Arnés
+- Selecciona 'Problema 2.3-1: Merge Sort Tradicional'.
+- Configura N = 4096 elementos, W = 50, M = 100.
+
+#### Paso 2: Flujo de Ejecución y Centinelas
+- Divide el arreglo de tamaño 4096 recursivamente en mitades hasta alcanzar subarreglos unitarios de tamaño 1.
+- Durante la mezcla (*Merge*), inserta un centinela infinitamente grande ($\infty$) al final de las listas auxiliares $L$ y $R$.
 
 #### Resultados Obtenidos de la Simulación (Punto por Punto):
-1. **Comparaciones de Arreglo:**
-   - Merge Sort Estándar (con centinelas ∞): 49,152 comparaciones.
-   - Merge Sort Sin Centinelas (CLRS 2.3-2): 36,864 comparaciones -> **Reducción del 25% en comparaciones**.
-2. **Tiempo y Aceleración:**
-   - P50 con centinela: ~1.22 ms.
-   - P50 sin centinela: ~0.94 ms -> **Speedup de 1.30x (23% más rápido)**.
-3. **Profundidad de Pila:** $\log_2(4096) = 12$ marcos de llamada.
+1. **Tiempo de Ejecución P50:** ~1.22 ms (1,220,000 ns).
+2. **Comparaciones de Arreglo:** **49,152 comparaciones** realizadas.
+3. **Profundidad de Pila:** $\log_2(4096) = 12$ marcos activos.
 4. **Explicación del Resultado:**
-   - Al eliminar la escritura e inspección del valor infinito ($\infty$), se detiene la copia en cuanto un subarreglo se agota, ahorrando 12,288 saltos de CPU.
+   - La sobrecarga de insertar y comparar el elemento infinito ($\infty$) simplifica la condición del bucle pero agrega escrituras extra en memoria y ralentiza el acceso a la caché L1.
 
 ---
 
-### 2.7 Prueba CLRS 2.3-4: Insertion Sort Recursivo (N = 512 elementos)
-**Objetivo:** Probar la ecuación de recurrencia T(n) = T(n-1) + Theta(n), demostrando un crecimiento cuadrático Theta(n^2).
+### 2.7 Prueba CLRS 2.3-2: Merge Sort Sin Centinelas (N = 4096)
+**Objetivo:** Medir la reducción de comparaciones e instrucciones al eliminar los centinelas infinitos mediante la comprobación explícita de límites.
+
+#### Paso 1: Configurar en Arnés
+- Selecciona 'Problema 2.3-2: Merge Sort Sin Centinelas'.
+- Configura N = 4096 elementos, W = 50, M = 100.
+
+#### Paso 2: Flujo de Ejecución Optimizado
+- Mezcla elementos comparando $L[i] \le R[j]$. Frena la copia inmediatamente en cuanto un subarreglo se agota ($i \ge n1$ o $j \ge n2$) y copia los residuos.
+
+#### Resultados Obtenidos de la Simulación (Punto por Punto):
+1. **Tiempo de Ejecución P50:** ~0.94 ms (940,000 ns) -> **Aceleración: 1.30x (23% más rápido)**.
+2. **Comparaciones de Arreglo:** **36,864 comparaciones** -> **Reducción del 25% en operaciones**.
+3. **Explicación del Resultado:**
+   - Al detener la copia tan pronto como se vacía una mitad, se evitan 12,288 iteraciones y accesos a memoria inútiles respecto a la versión tradicional con centinelas.
+
+---
+
+### 2.8 Prueba CLRS 2.3-4: Insertion Sort Recursivo (N = 512)
+**Objetivo:** Probar la ecuación de recurrencia $T(n) = T(n-1) + \Theta(n)$, demostrando un crecimiento cuadrático $\Theta(n^2)$.
 
 #### Paso 1: Configurar en Arnés
 - Selecciona 'Problema 2.3-4: Insertion Sort Recursivo'.
-- Ajusta N = 512.
+- Ajusta N = 512, W = 50, M = 100.
 
 #### Resultados Obtenidos de la Simulación (Punto por Punto):
-1. **Tiempo P50:** ~3.15 ms para N = 512.
+1. **Tiempo de Ejecución P50:** ~3.15 ms para $N = 512$.
 2. **Operaciones y Pila:**
-   - **130,816 comparaciones y desplazamientos** ($O(N^2)$ cuadrático).
+   - **130,816 comparaciones y desplazamientos** ($\Theta(N^2)$ cuadrático).
    - **512 marcos de llamada en la pila** ($O(N)$ lineal).
 3. **Explicación del Resultado:**
-   - Valida la recurrencia cuadrática $T(N) = T(N-1) + \Theta(N)$.
-   - Evidencia por qué Merge Sort ($O(N \log N)$) realiza solo 4,608 comparaciones para la misma entrada, siendo enormemente superior.
+   - Muestra la ineficiencia de los algoritmos $O(N^2)$: para ordenar sólo 512 elementos requiere más del triple de tiempo que Merge Sort para 4,096 elementos.
 
 ---
 
@@ -302,7 +319,7 @@ export const UserManual: React.FC = () => {
           <div>
             <h2 className="text-lg font-bold text-[#18181B] flex items-center gap-2">
               <span>Manual de Usuario Ilustrado y Guía Operativa</span>
-              <span className="text-[10px] bg-[#F4F4F5] border border-[#E4E4E7] px-2 py-0.5 rounded font-mono font-bold text-[#71717A]">
+              <span className="text-[12px] bg-[#F4F4F5] border border-[#E4E4E7] px-2 py-0.5 rounded font-mono font-bold text-[#71717A]">
                 Paso a Paso • PDF Fiel
               </span>
             </h2>
@@ -365,32 +382,38 @@ export const UserManual: React.FC = () => {
       {/* Quick Jump Interactive Navigation Bar */}
       <div className="bg-white border border-[#E4E4E7] rounded-xl p-3 shadow-sm no-print overflow-x-auto">
         <div className="flex items-center space-x-2 text-xs min-w-max">
-          <span className="text-[10px] uppercase font-mono font-bold text-[#71717A] px-2 flex items-center gap-1">
+          <span className="text-[12px] uppercase font-mono font-bold text-[#71717A] px-2 flex items-center gap-1">
             <Layers className="w-3.5 h-3.5" /> Índice Rápido:
           </span>
           <button onClick={() => scrollToSection('sec-overview')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
             1. Arnés
           </button>
           <button onClick={() => scrollToSection('sec-sicp-1-9')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
-            SICP 1.9 Suma
+            1.9 Suma
           </button>
           <button onClick={() => scrollToSection('sec-sicp-1-10')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
-            SICP 1.10 Ackermann
+            1.10 Ackermann
           </button>
           <button onClick={() => scrollToSection('sec-sicp-1-11')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
-            SICP 1.11 Partes
+            1.11 Partes
           </button>
           <button onClick={() => scrollToSection('sec-sicp-1-12')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
-            SICP 1.12 Pascal
+            1.12 Pascal
           </button>
           <button onClick={() => scrollToSection('sec-sicp-1-13')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
-            SICP 1.13 Fibonacci (phi)
+            1.13 Fibonacci
           </button>
-          <button onClick={() => scrollToSection('sec-clrs-2-3')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
-            CLRS 2.3 Merge & Insertion
+          <button onClick={() => scrollToSection('sec-clrs-2-3-1')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
+            2.3-1 Merge Tradicional
+          </button>
+          <button onClick={() => scrollToSection('sec-clrs-2-3-2')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
+            2.3-2 Merge Sin Centinelas
+          </button>
+          <button onClick={() => scrollToSection('sec-clrs-2-3-4')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
+            2.3-4 Insertion Rec
           </button>
           <button onClick={() => scrollToSection('sec-tools')} className="px-2.5 py-1 rounded bg-[#F4F4F5] hover:bg-black hover:text-white text-[#18181B] font-medium transition">
-            Herramientas & Advisor
+            3. Herramientas
           </button>
         </div>
       </div>
@@ -401,7 +424,7 @@ export const UserManual: React.FC = () => {
           
           {/* Header Cover */}
           <div className="border-b border-[#E4E4E7] pb-6 text-center space-y-2">
-            <div className="inline-block bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B] text-[10px] font-mono px-3 py-1 rounded-full font-bold uppercase tracking-wider">
+            <div className="inline-block bg-[#F4F4F5] border border-[#E4E4E7] text-[#18181B] text-[12px] font-mono px-3 py-1 rounded-full font-bold uppercase tracking-wider">
               Documentación Ilustrada & Guía Paso a Paso
             </div>
             <h1 className="text-2xl font-black tracking-tight text-[#18181B]">
@@ -418,31 +441,31 @@ export const UserManual: React.FC = () => {
               <Cpu className="w-4 h-4 text-black" />
               <span>1. Arquitectura del Arnés y Flujo de Medición</span>
             </h2>
-            <p>
+            <p className="text-[14px]">
               El arnés de evaluación cuantitativa ejecuta las funciones compiladas en el entorno AOT (Ahead-Of-Time) midiendo no solo el tiempo de CPU en nanosegundos (ns), sino también registrando métricas físicas de memoria de pila y conteo de instrucciones.
             </p>
 
             {/* Illustrated Workflow Diagram */}
             <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-3 font-mono text-[11px]">
-              <div className="font-bold text-black uppercase text-[10px] tracking-wider mb-2 flex items-center gap-1.5">
+              <div className="font-bold text-black uppercase text-[12px] tracking-wider mb-2 flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5 text-black" /> Flujo de Ejecución en 4 Etapas:
               </div>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-2 text-center">
                 <div className="bg-white border border-[#E4E4E7] p-2.5 rounded shadow-xs">
                   <span className="font-bold text-xs block text-black">1. Inputs (N, W, M)</span>
-                  <span className="text-[10px] text-[#71717A]">Escala N, Warmup W, Muestras M</span>
+                  <span className="text-[12px] text-[#71717A]">Escala N, Warmup W, Muestras M</span>
                 </div>
                 <div className="bg-white border border-[#E4E4E7] p-2.5 rounded shadow-xs">
                   <span className="font-bold text-xs block text-black">2. Warmup (W)</span>
-                  <span className="text-[10px] text-[#71717A]">Carga cachés L1/L2 de CPU</span>
+                  <span className="text-[12px] text-[#71717A]">Carga cachés L1/L2 de CPU</span>
                 </div>
                 <div className="bg-white border border-[#E4E4E7] p-2.5 rounded shadow-xs">
                   <span className="font-bold text-xs block text-black">3. Profiling (M)</span>
-                  <span className="text-[10px] text-[#71717A]">Stack Depth & Op Counts</span>
+                  <span className="text-[12px] text-[#71717A]">Stack Depth & Op Counts</span>
                 </div>
                 <div className="bg-white border border-[#E4E4E7] p-2.5 rounded shadow-xs">
                   <span className="font-bold text-xs block text-black">4. Histograma</span>
-                  <span className="text-[10px] text-[#71717A]">Percentiles P50, P90, P99</span>
+                  <span className="text-[12px] text-[#71717A]">Percentiles P50, P90, P99</span>
                 </div>
               </div>
             </div>
@@ -451,20 +474,20 @@ export const UserManual: React.FC = () => {
           {/* Section 2: Step-by-Step Illustrated Tests Guide */}
           <section className="space-y-8">
             <h2 className="text-sm font-bold text-black border-b border-[#E4E4E7] pb-2 uppercase tracking-wide font-mono flex items-center gap-2">
-              <Play className="w-4 h-4 text-black" />
-              <span>2. Guía Ilustrada de Pruebas y Simulaciones Algorítmicas</span>
+              <BookOpen className="w-4 h-4 text-black" />
+              <span>2. Guía Paso a Paso de las 8 Simulaciones Ilustradas</span>
             </h2>
 
             {/* TEST 1: SICP 1.9 */}
             <div id="sec-sicp-1-9" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
               <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-black text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold">
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
                     SICP 1.9
                   </span>
                   <h3 className="font-bold text-sm text-black">Suma mediante Incremento e Decremento (+ a b)</h3>
                 </div>
-                <span className="text-[10px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
                   O(a) Stack vs O(1) Memory
                 </span>
               </div>
@@ -480,7 +503,7 @@ export const UserManual: React.FC = () => {
                   <div className="font-mono text-xs font-bold text-black border-b border-[#E4E4E7] pb-1">
                     Variante 1: Proceso Recursivo Lineal
                   </div>
-                  <div className="text-[10px] font-mono bg-white p-2.5 rounded border border-[#E4E4E7] space-y-1 text-[#18181B]">
+                  <div className="text-[12px] font-mono bg-white p-2.5 rounded border border-[#E4E4E7] space-y-1 text-[#18181B]">
                     <div>(+ 4 5)</div>
                     <div className="pl-2">→ (inc (+ 3 5))</div>
                     <div className="pl-4">→ (inc (inc (+ 2 5)))</div>
@@ -498,7 +521,7 @@ export const UserManual: React.FC = () => {
                   <div className="font-mono text-xs font-bold text-black border-b border-[#E4E4E7] pb-1">
                     Variante 2: Proceso Iterativo (Tail-Recursive)
                   </div>
-                  <div className="text-[10px] font-mono bg-white p-2.5 rounded border border-[#E4E4E7] space-y-1 text-[#18181B]">
+                  <div className="text-[12px] font-mono bg-white p-2.5 rounded border border-[#E4E4E7] space-y-1 text-[#18181B]">
                     <div>Iteración 0: (a = 4, b = 5)</div>
                     <div>Iteración 1: (a = 3, b = 6)</div>
                     <div>Iteración 2: (a = 2, b = 7)</div>
@@ -513,7 +536,7 @@ export const UserManual: React.FC = () => {
 
               {/* Instructions to run in app */}
               <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
-                <span className="font-bold text-black font-mono uppercase text-[10px] block">Instrucciones de Simulación en la App:</span>
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
                 <ol className="list-decimal pl-4 space-y-0.5 text-[#27272A]">
                   <li>Ve a la pestaña <strong>'Arnés'</strong> y selecciona <strong>'SICP 1.9'</strong>.</li>
                   <li>Configura $N = 1000$, $W = 50$, $M = 100$.</li>
@@ -524,29 +547,29 @@ export const UserManual: React.FC = () => {
               {/* Simulation Results Card */}
               <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
                 <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
-                  <span className="font-bold text-black uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
                     <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (N = 1000):
                   </span>
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-emerald-100 text-emerald-800 text-[12px] font-bold px-2 py-0.5 rounded">
                     Aceleración: 15.5x
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Tiempo P50 Recursivo</span>
+                    <span className="text-[12px] text-[#71717A] block">Tiempo P50 Recursivo</span>
                     <span className="font-bold text-xs text-rose-700">12.4 µs</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Tiempo P50 Iterativo</span>
+                    <span className="text-[12px] text-[#71717A] block">Tiempo P50 Iterativo</span>
                     <span className="font-bold text-xs text-emerald-700">0.8 µs</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Ahorro Memoria Pila</span>
+                    <span className="text-[12px] text-[#71717A] block">Ahorro Memoria Pila</span>
                     <span className="font-bold text-xs text-blue-700">99.9% (1 frame vs 1000)</span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
-                  <p className="font-bold text-black font-mono text-[10px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
                   <ul className="list-disc pl-4 space-y-1">
                     <li><strong>1. Espacio Físico en Pila:</strong> La variante recursiva genera 1,000 marcos de llamada diferidos `(inc ...)` que ocupan ~32 KB de memoria física en la pila antes de iniciar los retornos.</li>
                     <li><strong>2. Eficiencia de Instrucciones de CPU:</strong> La variante iterativa actualiza los acumuladores $a$ y $b$ directamente en los registros del CPU, ahorrando los 1,000 saltos `call/ret` del ensamblador.</li>
@@ -560,12 +583,12 @@ export const UserManual: React.FC = () => {
             <div id="sec-sicp-1-10" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
               <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-black text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold">
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
                     SICP 1.10
                   </span>
                   <h3 className="font-bold text-sm text-black">Función de Ackermann A(x, y)</h3>
                 </div>
-                <span className="text-[10px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
                   Crecimiento Hiper-Exponencial
                 </span>
               </div>
@@ -577,7 +600,7 @@ export const UserManual: React.FC = () => {
               {/* Stack Anidation Visual Diagram */}
               <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-3.5 space-y-2">
                 <span className="font-mono text-xs font-bold text-black block">Anidación de Llamadas de Pila para A(1, 2):</span>
-                <div className="bg-white p-3 rounded border border-[#E4E4E7] font-mono text-[10px] space-y-1 text-[#18181B]">
+                <div className="bg-white p-3 rounded border border-[#E4E4E7] font-mono text-[12px] space-y-1 text-[#18181B]">
                   <div>A(1, 2) → A(0, A(1, 1))</div>
                   <div className="pl-4">↳ Evalúa interno A(1, 1) → A(0, A(1, 0))</div>
                   <div className="pl-8">↳ Evalúa A(1, 0) = 2</div>
@@ -588,7 +611,7 @@ export const UserManual: React.FC = () => {
 
               {/* Instructions to run in app */}
               <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
-                <span className="font-bold text-black font-mono uppercase text-[10px] block">Instrucciones de Simulación en la App:</span>
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
                 <p className="text-[#27272A]">
                   Selecciona entradas pequeñas ($N = 1, 2, 3$) para evitar un desbordamiento físico de la pila (*Stack Overflow*). Observa el salto exponencial en el recuento de operaciones PUSH/POP.
                 </p>
@@ -597,29 +620,29 @@ export const UserManual: React.FC = () => {
               {/* Simulation Results Card for Ackermann */}
               <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
                 <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
-                  <span className="font-bold text-black uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
                     <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (N = 3):
                   </span>
-                  <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-amber-100 text-amber-800 text-[12px] font-bold px-2 py-0.5 rounded">
                     Peak Stack Depth: 2,047 frames
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Valor A(3, 3)</span>
+                    <span className="text-[12px] text-[#71717A] block">Valor A(3, 3)</span>
                     <span className="font-bold text-xs text-black">65,536</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Llamadas Recursivas</span>
+                    <span className="text-[12px] text-[#71717A] block">Llamadas Recursivas</span>
                     <span className="font-bold text-xs text-rose-700">2,047 llamadas</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Comparaciones CPU</span>
+                    <span className="text-[12px] text-[#71717A] block">Comparaciones CPU</span>
                     <span className="font-bold text-xs text-blue-700">4,095 ops</span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
-                  <p className="font-bold text-black font-mono text-[10px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
                   <ul className="list-disc pl-4 space-y-1">
                     <li><strong>1. Explosión de Pila:</strong> Al calcular $A(3, 3)$, la anidación doble obliga al procesador a sostener hasta 2,047 marcos activos simultáneamente.</li>
                     <li><strong>2. Escala Imposible con N=4:</strong> Para $N=3$ el resultado es 65,536. Sin embargo, para $N=4$, la función $A(4, 2)$ sobrepasa los 10^19000 estados, colapsando cualquier sistema.</li>
@@ -632,12 +655,12 @@ export const UserManual: React.FC = () => {
             <div id="sec-sicp-1-11" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
               <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-black text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold">
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
                     SICP 1.11
                   </span>
                   <h3 className="font-bold text-sm text-black">Función por Partes f(n) = f(n-1) + 2f(n-2) + 3f(n-3)</h3>
                 </div>
-                <span className="text-[10px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
                   O(3^n) Árbol vs O(n) Iterativo
                 </span>
               </div>
@@ -660,7 +683,7 @@ export const UserManual: React.FC = () => {
 
               {/* Instructions to run in app */}
               <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
-                <span className="font-bold text-black font-mono uppercase text-[10px] block">Instrucciones de Simulación en la App:</span>
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
                 <ol className="list-decimal pl-4 space-y-0.5 text-[#27272A]">
                   <li>Selecciona <strong>'SICP 1.11: Función por Partes'</strong> en la pestaña Arnés.</li>
                   <li>Establece $N = 20$, $W = 50$, $M = 100$.</li>
@@ -671,29 +694,29 @@ export const UserManual: React.FC = () => {
               {/* Simulation Results Card for SICP 1.11 */}
               <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
                 <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
-                  <span className="font-bold text-black uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
                     <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (N = 20):
                   </span>
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-emerald-100 text-emerald-800 text-[12px] font-bold px-2 py-0.5 rounded">
                     Aceleración: 880x
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Tiempo Recursivo P50</span>
+                    <span className="text-[12px] text-[#71717A] block">Tiempo Recursivo P50</span>
                     <span className="font-bold text-xs text-rose-700">1.85 ms</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Tiempo Iterativo P50</span>
+                    <span className="text-[12px] text-[#71717A] block">Tiempo Iterativo P50</span>
                     <span className="font-bold text-xs text-emerald-700">0.0021 ms</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Llamadas Recursivas</span>
+                    <span className="text-[12px] text-[#71717A] block">Llamadas Recursivas</span>
                     <span className="font-bold text-xs text-blue-700">1,092,301 llamadas</span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
-                  <p className="font-bold text-black font-mono text-[10px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
                   <ul className="list-disc pl-4 space-y-1">
                     <li><strong>1. Redundancia de Cómputo:</strong> Para hallar $f(20)$, el árbol ejecuta más de 1 millón de llamadas, reevaluando la subrama $f(3)$ más de 100,000 veces.</li>
                     <li><strong>2. Eficiencia de Registro:</strong> La variante iterativa realiza sólo 18 pasadas simples sin asignar marcos en la pila, completando la ejecución 880 veces más rápido.</li>
@@ -706,12 +729,12 @@ export const UserManual: React.FC = () => {
             <div id="sec-sicp-1-12" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
               <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-black text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold">
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
                     SICP 1.12
                   </span>
                   <h3 className="font-bold text-sm text-black">Triángulo de Pascal Recurrencia 2D</h3>
                 </div>
-                <span className="text-[10px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
                   P(c, r) = P(c-1, r-1) + P(c, r-1)
                 </span>
               </div>
@@ -727,7 +750,7 @@ export const UserManual: React.FC = () => {
 
               {/* Instructions to run in app */}
               <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
-                <span className="font-bold text-black font-mono uppercase text-[10px] block">Instrucciones de Simulación en la App:</span>
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
                 <ol className="list-decimal pl-4 space-y-0.5 text-[#27272A]">
                   <li>Selecciona <strong>'SICP 1.12: Triángulo de Pascal'</strong>.</li>
                   <li>Configura Fila $r = 15$ y Columna $c = 7$.</li>
@@ -736,31 +759,31 @@ export const UserManual: React.FC = () => {
               </div>
 
               {/* Simulation Results Card for Pascal */}
-              <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
+              <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[12px]">
                 <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
-                  <span className="font-bold text-black uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
                     <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (Fila 15, Col 7):
                   </span>
-                  <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-blue-100 text-blue-800 text-[12px] font-bold px-2 py-0.5 rounded">
                     Valor Binomial: 6,435
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Llamadas Recursivas</span>
+                    <span className="text-[12px] text-[#71717A] block">Llamadas Recursivas</span>
                     <span className="font-bold text-xs text-rose-700">12,869 llamadas</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Tiempo P50</span>
+                    <span className="text-[12px] text-[#71717A] block">Tiempo P50</span>
                     <span className="font-bold text-xs text-black">0.24 ms</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Pila Pico</span>
+                    <span className="text-[12px] text-[#71717A] block">Pila Pico</span>
                     <span className="font-bold text-xs text-blue-700">15 marcos</span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
-                  <p className="font-bold text-black font-mono text-[10px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
                   <ul className="list-disc pl-4 space-y-1">
                     <li><strong>1. Crecimiento por Nivel de Fila:</strong> La profundidad de la pila escala únicamente como $O(r)$ (15 marcos), pero el total de llamadas explota como $O(2^r)$ alcanzando 12,869 evaluaciones para una sola celda.</li>
                   </ul>
@@ -772,12 +795,12 @@ export const UserManual: React.FC = () => {
             <div id="sec-sicp-1-13" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
               <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-black text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold">
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
                     SICP 1.13
                   </span>
                   <h3 className="font-bold text-sm text-black">Fibonacci & Razón Áurea ($\phi$)</h3>
                 </div>
-                <span className="text-[10px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
                   Contrastando 3 Paradigmas
                 </span>
               </div>
@@ -785,24 +808,24 @@ export const UserManual: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-center">
                 <div className="bg-white border border-[#E4E4E7] p-3 rounded-lg">
                   <span className="font-bold font-mono text-xs block text-black">1. Recursivo Tree</span>
-                  <span className="text-[10px] font-mono text-rose-600 block">O(phi^n) Tiempo</span>
-                  <p className="text-[10px] text-[#71717A] mt-1">
+                  <span className="text-[12px] font-mono text-rose-600 block">O(phi^n) Tiempo</span>
+                  <p className="text-[12px] text-[#71717A] mt-1">
                     Crecimiento exponencial siguiendo la proporción áurea phi ≈ 1.618.
                   </p>
                 </div>
 
                 <div className="bg-white border border-[#E4E4E7] p-3 rounded-lg">
                   <span className="font-bold font-mono text-xs block text-black">2. Iterativo Bucle</span>
-                  <span className="text-[10px] font-mono text-blue-600 block">O(n) Tiempo</span>
-                  <p className="text-[10px] text-[#71717A] mt-1">
+                  <span className="text-[12px] font-mono text-blue-600 block">O(n) Tiempo</span>
+                  <p className="text-[12px] text-[#71717A] mt-1">
                     Computación lineal simple desplazando registros de memoria.
                   </p>
                 </div>
 
                 <div className="bg-white border border-[#E4E4E7] p-3 rounded-lg">
                   <span className="font-bold font-mono text-xs block text-black">3. Fórmula de Binet</span>
-                  <span className="text-[10px] font-mono text-emerald-600 block">O(1) Tiempo</span>
-                  <p className="text-[10px] text-[#71717A] mt-1">
+                  <span className="text-[12px] font-mono text-emerald-600 block">O(1) Tiempo</span>
+                  <p className="text-[12px] text-[#71717A] mt-1">
                     Fib(n) = (phi^n - psi^n) / sqrt(5) evaluado analíticamente en SIMD.
                   </p>
                 </div>
@@ -810,7 +833,7 @@ export const UserManual: React.FC = () => {
 
               {/* Instructions to run in app */}
               <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
-                <span className="font-bold text-black font-mono uppercase text-[10px] block">Instrucciones de Simulación en la App:</span>
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
                 <ol className="list-decimal pl-4 space-y-0.5 text-[#27272A]">
                   <li>Selecciona <strong>'SICP 1.13: Fibonacci & Razón Áurea'</strong>.</li>
                   <li>Establece $N = 30$.</li>
@@ -821,29 +844,29 @@ export const UserManual: React.FC = () => {
               {/* Simulation Results Card for Fibonacci */}
               <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
                 <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
-                  <span className="font-bold text-black uppercase text-[10px] tracking-wider flex items-center gap-1.5">
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
                     <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (N = 30):
                   </span>
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-emerald-100 text-emerald-800 text-[12px] font-bold px-2 py-0.5 rounded">
                     Max Speedup Binet: 42,000x
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Recursivo O(phi^n)</span>
+                    <span className="text-[12px] text-[#71717A] block">Recursivo O(phi^n)</span>
                     <span className="font-bold text-xs text-rose-700">8.42 ms (2.69M llamadas)</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Iterativo O(n)</span>
+                    <span className="text-[12px] text-[#71717A] block">Iterativo O(n)</span>
                     <span className="font-bold text-xs text-blue-700">0.0012 ms (30 pasadas)</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Binet O(1) SIMD</span>
+                    <span className="text-[12px] text-[#71717A] block">Binet O(1) SIMD</span>
                     <span className="font-bold text-xs text-emerald-700">0.0002 ms (Instantáneo)</span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
-                  <p className="font-bold text-black font-mono text-[10px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
                   <ul className="list-disc pl-4 space-y-1">
                     <li><strong>1. Verificación Experimental de $\phi$:</strong> Las 2,692,537 llamadas recursivas coinciden exactamente con la fórmula teórica $\phi^{30}$, confirmando el crecimiento exponencial con la proporción áurea.</li>
                     <li><strong>2. Potencia de Binet:</strong> La resolución analítica $O(1)$ ejecuta en 0.2 microsegundos sin consumir memoria de pila.</li>
@@ -852,80 +875,218 @@ export const UserManual: React.FC = () => {
               </div>
             </div>
 
-            {/* TEST 6: CLRS 2.3 Merge Sort & Insertion */}
-            <div id="sec-clrs-2-3" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
+            {/* TEST 6: CLRS 2.3-1 Merge Sort Tradicional */}
+            <div id="sec-clrs-2-3-1" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
               <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-black text-white text-[10px] font-mono px-2 py-0.5 rounded font-bold">
-                    CLRS 2.3
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
+                    CLRS 2.3-1
                   </span>
-                  <h3 className="font-bold text-sm text-black">Merge Sort Sin Centinelas (2.3-2) e Insertion Sort (2.3-4)</h3>
+                  <h3 className="font-bold text-sm text-black">Merge Sort Tradicional con Centinelas ($\infty$)</h3>
                 </div>
-                <span className="text-[10px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
-                  Divide & Conquer vs Recurrencia Cuadrática
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                  $\Theta(N \log N)$ Divide & Conquer
                 </span>
               </div>
 
-              {/* Divide and Conquer Illustrated Steps */}
+              {/* Steps Box */}
               <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2">
                 <span className="font-mono text-xs font-bold text-black block">
-                  Etapas del Algoritmo Divide y Vencerás (Merge Sort Sin Centinelas):
+                  Etapas del Algoritmo Merge Sort Estándar:
                 </span>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 font-mono text-[10px]">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 font-mono text-[12px]">
                   <div className="bg-white p-2.5 rounded border border-[#E4E4E7]">
                     <strong className="block text-black">Paso 1: DIVIDE</strong>
-                    Parte el arreglo a la mitad recursivamente hasta subarreglos unitarios de tamaño 1.
+                    Divide el arreglo $A[p..r]$ recursivamente en subarreglos unitarios.
                   </div>
                   <div className="bg-white p-2.5 rounded border border-[#E4E4E7]">
                     <strong className="block text-black">Paso 2: CONQUER</strong>
-                    Los subarreglos base de tamaño 1 están trivialmente ordenados.
+                    Ordena trivialmente los subarreglos base de longitud 1.
                   </div>
                   <div className="bg-white p-2.5 rounded border border-[#E4E4E7]">
-                    <strong className="block text-black">Paso 3: MERGE (SIN CENTINELA)</strong>
-                    Mezcla comparando $L[i] \le R[j]$. Detiene copias inmediatamente al agotar un lado.
+                    <strong className="block text-black">Paso 3: MERGE CON CENTINELA</strong>
+                    Agrega $L[n1+1] = \infty$ y $R[n2+1] = \infty$ para simplificar la condición del bucle de mezcla.
                   </div>
                 </div>
               </div>
 
               {/* Instructions to run in app */}
               <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
-                <span className="font-bold text-black font-mono uppercase text-[10px] block">Instrucciones de Simulación en la App:</span>
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
                 <ol className="list-decimal pl-4 space-y-0.5 text-[#27272A]">
-                  <li>Selecciona <strong>'CLRS 2.3-2: Merge Sort Sin Centinelas'</strong> ($N = 4096$) y <strong>'CLRS 2.3-4: Insertion Sort Recursivo'</strong> ($N = 512$).</li>
-                  <li>Ejecuta ambas simulaciones.</li>
-                  <li>Compara la reducción de comparaciones (25% menos sin centinelas) y el rendimiento cuadrático vs logarítmico.</li>
+                  <li>Ve a la pestaña <strong>'Arnés'</strong> y selecciona <strong>'Problema 2.3-1: Merge Sort Tradicional'</strong>.</li>
+                  <li>Configura $N = 4096$, $W = 50$, $M = 100$.</li>
+                  <li>Haz clic en <strong>'Ejecutar Benchmark'</strong> para observar las 49,152 comparaciones y el tiempo de mezcla.</li>
                 </ol>
               </div>
 
-              {/* Simulation Results Card for CLRS Algorithms */}
+              {/* Simulation Results Card */}
               <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
                 <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
-                  <span className="font-bold text-black uppercase text-[10px] tracking-wider flex items-center gap-1.5">
-                    <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (CLRS 2.3):
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
+                    <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (N = 4096):
                   </span>
-                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">
-                    Centinela Savings: -25% Ops
+                  <span className="bg-rose-100 text-rose-800 text-[12px] font-bold px-2 py-0.5 rounded">
+                    Centinela Overhead: 49,152 ops
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Merge Con Centinelas (N=4096)</span>
-                    <span className="font-bold text-xs text-rose-700">1.22 ms (49,152 ops)</span>
+                    <span className="text-[12px] text-[#71717A] block">Tiempo P50</span>
+                    <span className="font-bold text-xs text-rose-700">1.22 ms</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Merge Sin Centinelas (N=4096)</span>
-                    <span className="font-bold text-xs text-emerald-700">0.94 ms (36,864 ops)</span>
+                    <span className="text-[12px] text-[#71717A] block">Comparaciones Totales</span>
+                    <span className="font-bold text-xs text-black">49,152 ops</span>
                   </div>
                   <div className="bg-white p-2 rounded border border-[#E4E4E7]">
-                    <span className="text-[10px] text-[#71717A] block">Insertion Rec (N=512)</span>
-                    <span className="font-bold text-xs text-amber-700">3.15 ms (130,816 ops)</span>
+                    <span className="text-[12px] text-[#71717A] block">Profundidad de Pila</span>
+                    <span className="font-bold text-xs text-blue-700">12 marcos ($\log_2 N$)</span>
                   </div>
                 </div>
                 <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
-                  <p className="font-bold text-black font-mono text-[10px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
                   <ul className="list-disc pl-4 space-y-1">
-                    <li><strong>1. Beneficio de Eliminar Centinelas (2.3-2):</strong> Evitar el valor $\infty$ reduce las comparaciones de 49,152 a 36,864, acelerando el proceso de mezcla un 23%.</li>
-                    <li><strong>2. Ineficiencia Cuadrática (2.3-4):</strong> Insertion Sort exige 130,816 operaciones para solo 512 elementos, mientras que Merge Sort ordena 4,096 elementos en 36,864 comparaciones, demostrando empíricamente la superioridad de $O(N \log N)$.</li>
+                    <li><strong>1. Costo Físico del Centinela:</strong> El uso del centinela $\infty$ requiere {"$2 \\times \\text{longitud}$"} asignaciones y comparaciones adicionales en cada nivel del árbol de división, sumando 49,152 comparaciones en total.</li>
+                    <li><strong>2. Profundidad Logarítmica:</strong> La profundidad de la pila se mantiene contenida en $\log_2(4096) = 12$ marcos.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* TEST 7: CLRS 2.3-2 Merge Sort Sin Centinelas */}
+            <div id="sec-clrs-2-3-2" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
+              <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
+                <div className="flex items-center space-x-2">
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
+                    CLRS 2.3-2
+                  </span>
+                  <h3 className="font-bold text-sm text-black">Merge Sort Sin Centinelas (Optimizado)</h3>
+                </div>
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                  Comprobación Explicita de Límites
+                </span>
+              </div>
+
+              {/* Steps Box */}
+              <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2">
+                <span className="font-mono text-xs font-bold text-black block">
+                  Mezcla Directa sin Centinelas ($\infty$):
+                </span>
+                <div className="bg-white p-3 rounded border border-[#E4E4E7] font-mono text-[11px] space-y-1 text-[#18181B]">
+                  <div>1. Compara $L[i] \le R[j]$ directamente mientras $i &lt; n1$ y $j &lt; n2$.</div>
+                  <div>2. En cuanto un subarreglo se agota ($i = n1$ o $j = n2$), detiene la comparación.</div>
+                  <div className="text-emerald-700 font-bold">3. Copia en bloque los elementos restantes sin verificar valores infinitos.</div>
+                </div>
+              </div>
+
+              {/* Instructions to run in app */}
+              <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
+                <ol className="list-decimal pl-4 space-y-0.5 text-[#27272A]">
+                  <li>Selecciona <strong>'Problema 2.3-2: Merge Sort Sin Centinelas'</strong>.</li>
+                  <li>Configura $N = 4096$, $W = 50$, $M = 100$.</li>
+                  <li>Ejecuta para verificar la reducción del 25% en comparaciones frente a la versión tradicional.</li>
+                </ol>
+              </div>
+
+              {/* Simulation Results Card */}
+              <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
+                <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
+                    <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (N = 4096):
+                  </span>
+                  <span className="bg-emerald-100 text-emerald-800 text-[12px] font-bold px-2 py-0.5 rounded">
+                    Aceleración: 1.30x (23% más rápido)
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+                  <div className="bg-white p-2 rounded border border-[#E4E4E7]">
+                    <span className="text-[12px] text-[#71717A] block">Tiempo P50</span>
+                    <span className="font-bold text-xs text-emerald-700">0.94 ms</span>
+                  </div>
+                  <div className="bg-white p-2 rounded border border-[#E4E4E7]">
+                    <span className="text-[12px] text-[#71717A] block">Comparaciones Totales</span>
+                    <span className="font-bold text-xs text-emerald-700">36,864 ops (-25%)</span>
+                  </div>
+                  <div className="bg-white p-2 rounded border border-[#E4E4E7]">
+                    <span className="text-[12px] text-[#71717A] block">Ahorro de Operaciones</span>
+                    <span className="font-bold text-xs text-blue-700">12,288 ops ahorradas</span>
+                  </div>
+                </div>
+                <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <ul className="list-disc pl-4 space-y-1">
+                    <li><strong>1. Eficiencia de CPU:</strong> Eliminar el centinela frena la copia en cuanto un lado se vacía, ahorrando 12,288 lecturas e inspecciones de memoria.</li>
+                    <li><strong>2. Impacto en Caché:</strong> Al procesar menos iteraciones de bucle, las líneas de caché L1 se mantienen calientes por más tiempo.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* TEST 8: CLRS 2.3-4 Insertion Sort Recursivo */}
+            <div id="sec-clrs-2-3-4" className="border border-[#E4E4E7] rounded-xl p-5 space-y-4 print-avoid-break">
+              <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
+                <div className="flex items-center space-x-2">
+                  <span className="bg-black text-white text-[12px] font-mono px-2 py-0.5 rounded font-bold">
+                    CLRS 2.3-4
+                  </span>
+                  <h3 className="font-bold text-sm text-black">Insertion Sort Recursivo</h3>
+                </div>
+                <span className="text-[12px] font-mono text-[#71717A] bg-[#F4F4F5] px-2 py-0.5 rounded border border-[#E4E4E7]">
+                  Recurrencia $\Theta(N^2)$ Cuadrática
+                </span>
+              </div>
+
+              {/* Steps Box */}
+              <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2">
+                <span className="font-mono text-xs font-bold text-black block">
+                  Ecuación de Recurrencia $T(n) = T(n-1) + \Theta(n)$:
+                </span>
+                <p className="text-[11px] text-[#71717A]">
+                  Ordena recursivamente los primeros $n-1$ elementos de la lista y luego inserta la clave $A[n]$ en la posición adecuada mediante desplazamientos sucesivos hacia atrás.
+                </p>
+              </div>
+
+              {/* Instructions to run in app */}
+              <div className="bg-[#F4F4F5] p-3 rounded-lg border border-[#E4E4E7] text-[11px] space-y-1">
+                <span className="font-bold text-black font-mono uppercase text-[12px] block">Instrucciones de Simulación en la App:</span>
+                <ol className="list-decimal pl-4 space-y-0.5 text-[#27272A]">
+                  <li>Selecciona <strong>'Problema 2.3-4: Insertion Sort Recursivo'</strong>.</li>
+                  <li>Configura $N = 512$, $W = 50$, $M = 100$.</li>
+                  <li>Haz clic en <strong>'Ejecutar Benchmark'</strong> para medir la profundidad lineal de pila de 512 marcos y las 130,816 operaciones cuadráticas.</li>
+                </ol>
+              </div>
+
+              {/* Simulation Results Card */}
+              <div className="bg-[#FAFADA] border border-[#E4E4E7] rounded-lg p-4 space-y-2.5 font-mono text-[11px]">
+                <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
+                  <span className="font-bold text-black uppercase text-[12px] tracking-wider flex items-center gap-1.5">
+                    <BarChart2 className="w-3.5 h-3.5 text-black" /> Resultados Obtenidos en la Simulación (N = 512):
+                  </span>
+                  <span className="bg-amber-100 text-amber-800 text-[12px] font-bold px-2 py-0.5 rounded">
+                    Rendimiento Cuadrático: $\Theta(N^2)$
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+                  <div className="bg-white p-2 rounded border border-[#E4E4E7]">
+                    <span className="text-[12px] text-[#71717A] block">Tiempo P50 (N=512)</span>
+                    <span className="font-bold text-xs text-amber-700">3.15 ms</span>
+                  </div>
+                  <div className="bg-white p-2 rounded border border-[#E4E4E7]">
+                    <span className="text-[12px] text-[#71717A] block">Comparaciones & Swaps</span>
+                    <span className="font-bold text-xs text-rose-700">130,816 ops</span>
+                  </div>
+                  <div className="bg-white p-2 rounded border border-[#E4E4E7]">
+                    <span className="text-[12px] text-[#71717A] block">Profundidad de Pila</span>
+                    <span className="font-bold text-xs text-blue-700">512 marcos ($O(N)$)</span>
+                  </div>
+                </div>
+                <div className="space-y-1 text-[#27272A] font-sans text-xs pt-1">
+                  <p className="font-bold text-black font-mono text-[12px] uppercase">Explicación Paso a Paso de los Resultados:</p>
+                  <ul className="list-disc pl-4 space-y-1">
+                    <li><strong>1. Recurrencia Cuadrática:</strong> La suma aritmética $1 + 2 + \dots + 511$ acumula 130,816 comparaciones/desplazamientos para apenas 512 elementos.</li>
+                    <li><strong>2. Contraste con Merge Sort:</strong> Para una entrada 8 veces mayor ($N=4096$), Merge Sort realiza sólo 36,864 comparaciones, demostrando por qué la complejidad $O(N \log N)$ supera categóricamente a $O(N^2)$.</li>
                   </ul>
                 </div>
               </div>
