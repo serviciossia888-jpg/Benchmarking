@@ -319,7 +319,7 @@ export const BenchmarkRunner: React.FC<BenchmarkRunnerProps> = ({
                     <td className="py-3 px-3 text-right text-[#71717A]">
                       {Math.round(latestResult.summary.medianMs * 1_000_000).toLocaleString()} ns
                     </td>
-                    <td className="py-3 px-3 text-[#71717A] font-sans text-[11px]">
+                    <td className="py-3 px-3 text-[#52525B] font-sans text-xs">
                       Valor representativo no afectado por picos de Garbage Collector o SO context switches.
                     </td>
                   </tr>
@@ -329,7 +329,7 @@ export const BenchmarkRunner: React.FC<BenchmarkRunnerProps> = ({
                     <td className="py-3 px-3 text-right text-[#71717A]">
                       {Math.round(latestResult.summary.meanMs * 1_000_000).toLocaleString()} ns
                     </td>
-                    <td className="py-3 px-3 text-[#71717A] font-sans text-[11px]">
+                    <td className="py-3 px-3 text-[#52525B] font-sans text-xs">
                       Promedio aritmético de las {latestResult.totalRuns} repeticiones registradas.
                     </td>
                   </tr>
@@ -339,7 +339,7 @@ export const BenchmarkRunner: React.FC<BenchmarkRunnerProps> = ({
                     <td className="py-3 px-3 text-right text-[#71717A]">
                       {Math.round(latestResult.summary.stdDevMs * 1_000_000).toLocaleString()} ns
                     </td>
-                    <td className="py-3 px-3 text-[#71717A] font-sans text-[11px]">
+                    <td className="py-3 px-3 text-[#52525B] font-sans text-xs">
                       Dispersión y estabilidad del código LLVM generado.
                     </td>
                   </tr>
@@ -349,7 +349,7 @@ export const BenchmarkRunner: React.FC<BenchmarkRunnerProps> = ({
                     <td className="py-3 px-3 text-right text-[#71717A]">
                       {Math.round(latestResult.summary.p90Ms * 1_000_000).toLocaleString()} ns
                     </td>
-                    <td className="py-3 px-3 text-[#71717A] font-sans text-[11px]">
+                    <td className="py-3 px-3 text-[#52525B] font-sans text-xs">
                       Cota superior para el 90% de las ejecuciones.
                     </td>
                   </tr>
@@ -359,7 +359,7 @@ export const BenchmarkRunner: React.FC<BenchmarkRunnerProps> = ({
                     <td className="py-3 px-3 text-right text-[#71717A]">
                       {Math.round(latestResult.summary.p99Ms * 1_000_000).toLocaleString()} ns
                     </td>
-                    <td className="py-3 px-3 text-[#71717A] font-sans text-[11px]">
+                    <td className="py-3 px-3 text-[#52525B] font-sans text-xs">
                       Latencia de cola en el peor caso.
                     </td>
                   </tr>
